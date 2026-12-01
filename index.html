@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf5ff">
+  <title>Mi Bolsillo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-mark">mb</div>
+      <p class="eyebrow">TUS FINANZAS, CON CALMA</p>
+      <h1>Bienvenida a <span>Mi Bolsillo</span></h1>
+      <p class="muted">Un espacio para entender tu dinero y acercarte a tus metas.</p>
+      <form id="auth-form">
+        <label>Correo electrónico<input id="auth-email" type="email" autocomplete="email" required placeholder="tu@correo.com"></label>
+        <label>Contraseña<input id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="Mínimo 6 caracteres"></label>
+        <button class="btn primary full" id="auth-submit" type="submit">Ingresar</button>
+      </form>
+      <button class="text-button" id="toggle-auth" type="button">¿No tienes cuenta? Crear una cuenta</button>
+      <p class="tiny muted">Tus datos financieros se guardan en tu cuenta privada.</p>
+      <p id="auth-message" class="message" role="status"></p>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">mb</span><span>mi bolsillo<small>finanzas personales</small></span></a>
+      <nav class="nav">
+        <button class="nav-link active" data-view="inicio"><span>⌂</span> Inicio</button>
+        <button class="nav-link" data-view="movimientos"><span>↕</span> Movimientos</button>
+        <button class="nav-link" data-view="gastos"><span>▤</span> Gastos fijos</button>
+        <button class="nav-link" data-view="metas"><span>◎</span> Metas de ahorro</button>
+        <button class="nav-link" data-view="analisis"><span>◔</span> Análisis</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-note"><span class="sparkle">✳</span><b>Pequeños pasos,</b><br>grandes tranquilidad financiera.</div>
+        <button id="logout" class="nav-link logout"><span>↪</span> Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow" id="today-label">TU ESPACIO FINANCIERO</p><h1 id="page-title">Hola, vamos a organizar tu dinero</h1></div>
+        <div class="top-actions"><span class="month-pill" id="month-label"></span><button class="avatar" title="Mi cuenta">M</button></div>
+      </header>
+
+      <section id="view-inicio" class="view">
+        <div class="welcome-banner">
+          <div><p class="eyebrow">UN MES A LA VEZ</p><h2>Tu dinero merece un plan.</h2><p>Registra tus movimientos y mira cómo avanzas.</p></div>
+          <div class="banner-art" aria-hidden="true"><span class="coin coin-one">$</span><span class="coin coin-two">$</span><span class="plant">✳</span></div>
+        </div>
+        <div class="summary-grid">
+          <article class="summary-card blue-card"><div class="card-top"><span>Ingresos recibidos</span><span class="mini-icon">↗</span></div><strong id="total-income">$0</strong><small>Este mes</small></article>
+          <article class="summary-card"><div class="card-top"><span>Gastos pagados</span><span class="mini-icon yellow">↘</span></div><strong id="total-expenses">$0</strong><small>Este mes</small></article>
+          <article class="summary-card"><div class="card-top"><span>Saldo disponible</span><span class="mini-icon">◈</span></div><strong id="available-balance">$0</strong><small>Ingresos menos gastos pagados</small></article>
+          <article class="summary-card yellow-card"><div class="card-top"><span>Ahorro en metas</span><span class="mini-icon">◎</span></div><strong id="total-saved">$0</strong><small>Acumulado en tus metas</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">TU ACTIVIDAD</p><h3>Movimientos recientes</h3></div><button class="text-button" data-go="movimientos">Ver todos →</button></div>
+            <div id="recent-list" class="transaction-list"><div class="empty-state">Todavía no tienes movimientos. Registra el primero.</div></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">OBJETIVOS</p><h3>Metas de ahorro</h3></div><button class="text-button" data-go="metas">Ver metas →</button></div>
+            <div id="home-goals" class="goal-list"><div class="empty-state">Crea una meta para empezar a ahorrar.</div></div>
+          </article>
+        </div>
+        <div class="quick-actions"><button class="btn primary" data-open="transaction-modal">＋ Registrar movimiento</button><button class="btn secondary" data-open="goal-modal">＋ Nueva meta</button></div>
+      </section>
+
+      <section id="view-movimientos" class="view hidden">
+        <div class="section-intro"><div><p class="eyebrow">ENTRADAS Y SALIDAS</p><h2>Movimientos</h2><p class="muted">Lleva el registro de cada peso que entra o sale.</p></div><button class="btn primary" data-open="transaction-modal">＋ Nuevo movimiento</button></div>
+        <div class="toolbar"><select id="filter-month"><option value="all">Todos los meses</option></select><select id="filter-type"><option value="all">Todos los tipos</option><option value="income">Ingresos</option><option value="expense">Gastos</option></select></div>
+        <div class="panel"><div id="all-transactions" class="transaction-list"><div class="empty-state">No hay movimientos registrados.</div></div></div>
+      </section>
+
+      <section id="view-gastos" class="view hidden">
+        <div class="section-intro"><div><p class="eyebrow">COMPROMISOS DEL MES</p><h2>Gastos fijos</h2><p class="muted">Identifica los pagos que se repiten y cuánto representan al año.</p></div><button class="btn primary" data-open="fixed-modal">＋ Añadir gasto fijo</button></div>
+        <div id="fixed-list" class="fixed-grid"><div class="empty-state">Aún no has añadido gastos fijos.</div></div>
+      </section>
+
+      <section id="view-metas" class="view hidden">
+        <div class="section-intro"><div><p class="eyebrow">LO QUE QUIERES LOGRAR</p><h2>Metas de ahorro</h2><p class="muted">Cada aporte te acerca un poco más.</p></div><button class="btn primary" data-open="goal-modal">＋ Crear meta</button></div>
+        <div id="all-goals" class="goal-grid"><div class="empty-state">Todavía no tienes metas.</div></div>
+      </section>
+
+      <section id="view-analisis" class="view hidden">
+        <div class="section-intro"><div><p class="eyebrow">MIRA EL PANORAMA</p><h2>Análisis mensual</h2><p class="muted">Una lectura sencilla de tus ingresos y gastos registrados.</p></div></div>
+        <div class="summary-grid compact">
+          <article class="summary-card"><span>Porcentaje gastado</span><strong id="spent-percent">0%</strong><small>Sobre ingresos recibidos</small></article>
+          <article class="summary-card"><span>Gastos fijos mensuales</span><strong id="fixed-monthly">$0</strong><small>Según tus compromisos activos</small></article>
+        </div>
+        <article class="panel analysis-panel"><h3>Gastos por categoría</h3><div id="category-breakdown" class="category-list"><div class="empty-state">Registra gastos para ver el análisis.</div></div></article>
+        <article class="panel evaluator"><div><p class="eyebrow">ANTES DE CANCELAR O MANTENER</p><h3>¿Este gasto vale la pena?</h3><p class="muted">Revisa su costo anual y piensa cuánto lo utilizas. La decisión siempre es tuya.</p></div><div id="expense-review-list" class="review-list"><div class="empty-state">Añade gastos fijos para evaluarlos.</div></div></article>
+      </section>
+      <footer>Hecho para tomar mejores decisiones, no para juzgar tus gastos. <span>Mi Bolsillo · 2026</span></footer>
+    </main>
+  </div>
+
+  <dialog id="transaction-modal" class="modal">
+    <form id="transaction-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">REGISTRO</p><h3>Nuevo movimiento</h3></div><button class="icon-button" type="button" data-close>×</button></div>
+      <label>Tipo<select id="tx-type" required><option value="expense">Gasto</option><option value="income">Ingreso</option></select></label>
+      <label>Descripción<input id="tx-description" required maxlength="80" placeholder="Ej. Pago mensual"></label>
+      <div class="form-row"><label>Valor (COP)<input id="tx-amount" type="number" min="1" step="1" required placeholder="150000"></label><label>Fecha<input id="tx-date" type="date" required></label></div>
+      <label>Categoría<select id="tx-category"><option>Salario</option><option>Alimentación</option><option>Transporte</option><option>Educación</option><option>Salud</option><option>Hogar</option><option>Entretenimiento</option><option>Compras</option><option>Suscripciones</option><option>Otros</option></select></label>
+      <label>Estado<select id="tx-status"><option value="paid">Recibido / pagado</option><option value="pending">Pendiente</option></select></label>
+      <button class="btn primary full" type="submit">Guardar movimiento</button><p class="form-message" id="tx-message"></p>
+    </form>
+  </dialog>
+
+  <dialog id="fixed-modal" class="modal">
+    <form id="fixed-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">COMPROMISO RECURRENTE</p><h3>Añadir gasto fijo</h3></div><button class="icon-button" type="button" data-close>×</button></div>
+      <label>Nombre<input id="fixed-name" required maxlength="80" placeholder="Ej. Plan de celular"></label>
+      <div class="form-row"><label>Valor mensual (COP)<input id="fixed-amount" type="number" min="1" required placeholder="50000"></label><label>Día de pago<input id="fixed-day" type="number" min="1" max="31" required placeholder="15"></label></div>
+      <label>Categoría<select id="fixed-category"><option>Hogar</option><option>Transporte</option><option>Educación</option><option>Suscripciones</option><option>Salud</option><option>Otros</option></select></label>
+      <label>¿Qué tan necesario es?<select id="fixed-need"><option value="essential">Esencial</option><option value="useful">Útil</option><option value="optional">Prescindible</option></select></label>
+      <label>¿Con qué frecuencia lo utilizas?<select id="fixed-use"><option value="often">Frecuentemente</option><option value="sometimes">A veces</option><option value="rarely">Casi nunca</option></select></label>
+      <button class="btn primary full" type="submit">Guardar gasto fijo</button><p class="form-message" id="fixed-message"></p>
+    </form>
+  </dialog>
+
+  <dialog id="goal-modal" class="modal">
+    <form id="goal-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">UN OBJETIVO A LA VEZ</p><h3>Nueva meta de ahorro</h3></div><button class="icon-button" type="button" data-close>×</button></div>
+      <label>Nombre de la meta<input id="goal-name" required maxlength="80" placeholder="Ej. Viaje, computador, emergencia"></label>
+      <div class="form-row"><label>¿Cuánto necesitas? (COP)<input id="goal-target" type="number" min="1" required placeholder="1000000"></label><label>¿Para cuándo?<input id="goal-date" type="date"></label></div>
+      <label>¿Cuánto tienes ahorrado? (COP)<input id="goal-saved" type="number" min="0" value="0"></label>
+      <button class="btn primary full" type="submit">Crear meta</button><p class="form-message" id="goal-message"></p>
+    </form>
+  </dialog>
+
+  <dialog id="contribute-modal" class="modal">
+    <form id="contribute-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">AVANCE DE META</p><h3>Añadir ahorro</h3></div><button class="icon-button" type="button" data-close>×</button></div>
+      <input id="contribute-goal-id" type="hidden">
+      <label>Valor del aporte (COP)<input id="contribute-amount" type="number" min="1" required placeholder="50000"></label>
+      <button class="btn primary full" type="submit">Guardar aporte</button><p class="form-message" id="contribute-message"></p>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
